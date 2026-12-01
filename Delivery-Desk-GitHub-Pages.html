@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111318">
+<title>Delivery Desk</title>
+<style>
+:root{--bg:#f5f6f8;--panel:#fff;--ink:#191c24;--muted:#737987;--line:#e7e9ee;--accent:#e45d35;--accent2:#ff8058;--green:#16865a;--red:#c43d48;--blue:#4267d5;--shadow:0 8px 28px #20283a0b}
+[data-theme="dark"]{--bg:#111318;--panel:#1b1e26;--ink:#f2f3f6;--muted:#a0a5b1;--line:#30343e;--accent:#ff8058;--accent2:#ff9a78;--green:#51cb98;--red:#ff737d;--blue:#8ca5ff;--shadow:0 8px 28px #0003}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer} .app{max-width:1180px;margin:auto;padding:20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--accent),#f39a4c);display:grid;place-items:center;color:white;font-size:22px;font-weight:900}.brand h1{font-size:20px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:9px 13px;font-weight:650}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.danger{color:var(--red)}.btn.small{padding:6px 9px;font-size:12px}.btn:disabled{opacity:.5;cursor:not-allowed}
+.tabs{display:flex;gap:6px;padding:5px;background:var(--panel);border:1px solid var(--line);border-radius:13px;margin-bottom:18px;overflow:auto}.tab{border:0;background:transparent;color:var(--muted);padding:10px 16px;border-radius:9px;font-weight:700;white-space:nowrap}.tab.active{background:var(--accent);color:white}
+.view{display:none}.view.active{display:block}.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:var(--shadow);margin-bottom:15px}.card h2{font-size:16px;margin:0 0 14px}.card h3{font-size:14px;margin:0 0 10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:21px;margin-top:4px}
+label{display:block;font-size:12px;font-weight:650;color:var(--muted);margin:0 0 5px}input,select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:10px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent)}textarea{min-height:130px;resize:vertical;font-family:ui-monospace,monospace;font-size:13px}.field{min-width:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.full{grid-column:1/-1}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}.muted{color:var(--muted)}.hint{font-size:12px;color:var(--muted);margin:7px 0 0}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.toolbar>*{flex:1;min-width:130px}.toolbar .btn{flex:0 0 auto}
+.item-list{display:grid;gap:8px}.menu-item{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);padding:10px;border-radius:10px}.menu-item .name{font-weight:700}.menu-item .sub{font-size:11px;color:var(--muted)}.price{font-weight:800;white-space:nowrap}.pill{font-size:10px;border-radius:20px;padding:3px 7px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}td.num,th.num{text-align:right;white-space:nowrap}.table-wrap{overflow:auto}.empty{text-align:center;color:var(--muted);padding:22px!important}
+.balance.pos{color:var(--green);font-weight:800}.balance.neg{color:var(--red);font-weight:800}
+.order-draft{border:1px dashed var(--line);border-radius:10px;padding:10px;margin-top:10px}.draft-line{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}.draft-line:last-child{border:0}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.section-head h2{margin:0}.hidden{display:none!important}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#20232b;color:#fff;padding:11px 16px;border-radius:10px;box-shadow:var(--shadow);z-index:20;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}.tag{color:var(--muted);font-size:11px}.menu-block{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}.menu-block-head{display:flex;justify-content:space-between;align-items:center;padding:11px 13px;background:var(--bg)}.menu-block-head strong{font-size:14px}.menu-block-body{padding:10px 12px}.inline-actions{display:flex;gap:5px}.summary-rest{font-weight:800;margin:13px 0 5px}.footer-note{text-align:center;color:var(--muted);font-size:11px;padding:12px}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.app{padding:13px}.card{padding:14px}header{align-items:flex-start}.brand h1{font-size:18px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.header-actions .btn{padding:8px}.tab{padding:9px 12px}}
+@media print{body{background:white;color:black}.tabs,header,.no-print,.btn{display:none!important}.app{max-width:none;padding:0}.view{display:none!important}#ordersView{display:block!important}.card{box-shadow:none;border:0;padding:0}.stats{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">D</div><div><h1>Delivery Desk</h1><p>Orders, menus & collection — all in one place</p></div></div>
+ <div class="header-actions"><button class="btn" id="themeBtn">◐ Theme</button><button class="btn" id="exportBtn">Export backup</button><button class="btn" id="importBtn">Import backup</button><input type="file" id="backupFile" accept="application/json" class="hidden"></div>
+</header>
+<nav class="tabs no-print">
+ <button class="tab active" data-view="ordersView">＋ Orders</button><button class="tab" data-view="menusView">☷ Menus</button><button class="tab" data-view="receiptView">▤ Receipt</button>
+</nav>
+
+<section class="view active" id="ordersView">
+ <div class="stats">
+  <div class="stat"><small>Orders</small><strong id="statOrders">0</strong></div><div class="stat"><small>People</small><strong id="statPeople">0</strong></div><div class="stat"><small>Order total</small><strong id="statTotal">0</strong></div><div class="stat"><small>Collected</small><strong id="statPaid">0</strong></div>
+ </div>
+ <div class="layout">
+  <div class="card">
+   <h2 id="formTitle">Create an order</h2>
+   <div class="grid">
+    <div class="field full"><label>Restaurant</label><select id="restaurant"></select></div>
+    <div class="field full"><label>Customer / student name</label><input id="person" placeholder="e.g. Ahmed"></div>
+    <div class="field full"><label>Find a menu item</label><input id="itemSearch" placeholder="Search item name..." autocomplete="off"></div>
+    <div class="field full"><label>Menu item</label><select id="menuItem"></select></div>
+    <div class="field"><label>Quantity</label><input id="qty" type="number" min="1" step="1" value="1"></div>
+    <div class="field"><label>Price each</label><input id="price" type="number" min="0" step="0.01" placeholder="0.00"></div>
+    <div class="full"><button class="btn" id="addDraft">＋ Add item to this order</button><div class="order-draft" id="draft"><span class="muted">No items added yet.</span></div></div>
+    <div class="field"><label>Amount paid</label><input id="paid" type="number" min="0" step="0.01" placeholder="0.00"></div>
+    <div class="field"><label>Order total</label><input id="orderTotal" disabled value="0.00"></div>
+   </div>
+   <div class="row"><button class="btn primary" id="saveOrder">Add order</button><button class="btn hidden" id="cancelEdit">Cancel edit</button></div>
+   <p class="hint">You can combine items from different restaurants in one person's order.</p>
+  </div>
+  <div class="card">
+   <div class="section-head"><h2>Current orders</h2><span class="pill" id="orderCount">0 orders</span></div>
+   <div class="toolbar"><input id="orderSearch" placeholder="Search people or items..."><button class="btn small" id="sortOrders">Sort A–Z</button></div>
+   <div class="table-wrap"><table><thead><tr><th>Person / items</th><th class="num">Total</th><th class="num">Paid</th><th class="num">Balance</th><th></th></tr></thead><tbody id="orderRows"></tbody></table></div>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="menusView">
+ <div class="layout">
+  <div class="card">
+   <h2>Build a restaurant menu</h2>
+   <div class="grid">
+    <div class="field full"><label>Restaurant name</label><input id="newRest" placeholder="e.g. Burger House"></div>
+    <div class="field"><label>Category (optional)</label><input id="newCategory" placeholder="Burgers"></div>
+    <div class="field"><label>Item name</label><input id="newItem" placeholder="Classic burger"></div>
+    <div class="field"><label>Price</label><input id="newPrice" type="number" min="0" step="0.01" placeholder="120"></div>
+   </div>
+   <div class="row"><button class="btn primary" id="addMenuItem">Add item to menu</button></div>
+   <p class="hint">Choose an existing restaurant or type a new name. Items are saved automatically on this device.</p>
+   <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+   <h3>Quick import by pasting a menu</h3>
+   <label>Paste text using: Restaurant name, then Item | Price. Add # Category to group items.</label>
+   <textarea id="bulkMenu" placeholder="Burger House&#10;# Burgers&#10;Classic Burger | 120&#10;Cheese Burger | 140&#10;# Sides&#10;Fries | 45&#10;&#10;Pizza Corner&#10;Margherita | 160"></textarea>
+   <div class="row"><button class="btn primary" id="parseMenu">Import pasted menu</button><button class="btn" id="clearBulk">Clear</button></div>
+   <p class="hint">No AI involved. The website reads the text format locally in your browser.</p>
+  </div>
+  <div class="card">
+   <div class="section-head"><h2>Saved menus</h2><span class="pill" id="menuCount">0 restaurants</span></div>
+   <div class="toolbar"><input id="menuSearch" placeholder="Search restaurants or items..."></div>
+   <div id="menuList"></div>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="receiptView">
+ <div class="stats">
+  <div class="stat"><small>Items subtotal</small><strong id="receiptSubtotal">0</strong></div><div class="stat"><small>Delivery fee</small><strong id="receiptDeliveryStat">0</strong></div><div class="stat"><small>Collected</small><strong id="receiptCollected">0</strong></div><div class="stat"><small>Net balance</small><strong id="receiptBalance">0</strong></div>
+ </div>
+ <div class="card">
+  <h2>Receipt settings</h2>
+  <div class="grid">
+   <div class="field"><label>Delivery fee</label><input id="deliveryFee" type="number" min="0" step="0.01" value="0"></div>
+   <div class="field"><label>Delivery fee handling</label><select id="deliveryMode"><option value="split">Split equally between people</option><option value="added">Add to total only</option></select></div>
+   <div class="field"><label>Receipt title</label><input id="receiptTitle" value="Delivery Collection Receipt"></div>
+   <div class="field"><label>Currency label</label><input id="currency" value="EGP"></div>
+  </div>
+  <div class="row no-print"><button class="btn primary" id="copyReceipt">Copy receipt</button><button class="btn" id="printReceipt">Print receipt</button><button class="btn" id="copySummary">Copy kitchen summary</button><button class="btn danger" id="clearOrders">Clear all orders</button></div>
+ </div>
+ <div class="card" id="printArea">
+  <h2 id="printTitle">Delivery Collection Receipt</h2>
+  <div class="table-wrap"><table><thead><tr><th>Person</th><th>Items</th><th class="num">Subtotal</th><th class="num">Paid</th><th class="num">Balance</th></tr></thead><tbody id="receiptRows"></tbody><tfoot id="receiptFoot"></tfoot></table></div>
+  <h3 style="margin-top:20px">Balance by person</h3><div id="personBalances"></div>
+  <h3 style="margin-top:20px">Kitchen / restaurant summary</h3><div id="kitchenSummary"></div>
+ </div>
+</section>
+<div class="footer-note">Delivery Desk · Data is stored locally in this browser. Export a backup to keep your data safe.</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='deliveryDeskDataV1';
+let state={menus:[],orders:[],delivery:0,deliveryMode:'split',currency:'EGP',title:'Delivery Collection Receipt',theme:'light'};
+let draft=[],editing=null,sortAZ=false;
+const money=n=>(Number(n)||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const total=o=>(o.items||[]).reduce((s,i)=>s+i.price*i.qty,0);
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1900)}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.menus)&&Array.isArray(x.orders))state={...state,...x}}catch(e){}}
+function switchView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='receiptView')renderReceipt()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+function renderRestaurantOptions(){const sel=$('restaurant'),cur=sel.value;sel.innerHTML=state.menus.map((m,i)=>`<option value="${i}">${esc(m.name)}</option>`).join('')||'<option value="">No menus yet — add one in Menus</option>';if(state.menus[cur])sel.value=cur;renderItemOptions()}
+function renderItemOptions(){const m=state.menus[Number($('restaurant').value)],q=$('itemSearch').value.trim().toLowerCase();$('menuItem').innerHTML=m?m.items.map((it,i)=>({...it,index:i})).filter(it=>!q||it.name.toLowerCase().includes(q)||it.category.toLowerCase().includes(q)).map(it=>`<option value="${it.index}">${esc(it.category?it.category+' · ':'')}${esc(it.name)} — ${money(it.price)}</option>`).join(''):'<option value="">No items found</option>';setPrice()}
+function setPrice(){const m=state.menus[Number($('restaurant').value)],it=m&&m.items[Number($('menuItem').value)];if(it)$('price').value=it.price;else if(!draft.length)$('price').value=''}
+$('restaurant').onchange=renderItemOptions;$('itemSearch').oninput=renderItemOptions;$('menuItem').onchange=setPrice;
+function draftTotal(){return draft.reduce((s,i)=>s+i.price*i.qty,0)}
+function renderDraft(){$('draft').innerHTML=draft.length?draft.map((i,n)=>`<div class="draft-line"><span>${i.qty} × ${esc(i.name)} <span class="tag">(${esc(i.restaurant)})</span></span><span>${money(i.price*i.qty)} <button class="btn small danger" data-draft="${n}">×</button></span></div>`).join(''):'<span class="muted">No items added yet.</span>';$('orderTotal').value=money(draftTotal());$('draft').querySelectorAll('[data-draft]').forEach(b=>b.onclick=()=>{draft.splice(+b.dataset.draft,1);renderDraft()})}
+$('addDraft').onclick=()=>{const m=state.menus[Number($('restaurant').value)],it=m&&m.items[Number($('menuItem').value)],qty=Math.max(1,Math.floor(Number($('qty').value)||1)),price=Number($('price').value);if(!m||!it){toast('Add a menu item first');return}if(!Number.isFinite(price)||price<0){toast('Enter a valid price');return}draft.push({restaurant:m.name,name:it.name,category:it.category||'',price,qty});$('qty').value=1;renderDraft();toast('Item added to order')};
+$('saveOrder').onclick=()=>{const person=$('person').value.trim();if(!person){$('person').focus();return toast('Enter the person name')}if(!draft.length)return toast('Add at least one item');const order={person,items:draft.map(x=>({...x})),paid:Math.max(0,Number($('paid').value)||0),id:editing??(Date.now()+Math.random())};if(editing!==null){const idx=state.orders.findIndex(o=>o.id===editing);if(idx>=0)state.orders[idx]=order}else state.orders.push(order);resetForm();save();renderAll();toast(editing===null?'Order added':'Order updated')};
+function resetForm(){draft=[];editing=null;$('person').value='';$('paid').value='';$('qty').value=1;$('formTitle').textContent='Create an order';$('saveOrder').textContent='Add order';$('cancelEdit').classList.add('hidden');renderDraft()}
+$('cancelEdit').onclick=resetForm;
+function editOrder(id){const o=state.orders.find(x=>x.id===id);if(!o)return;editing=id;$('person').value=o.person;$('paid').value=o.paid;draft=o.items.map(x=>({...x}));$('formTitle').textContent='Edit order';$('saveOrder').textContent='Save changes';$('cancelEdit').classList.remove('hidden');renderDraft();switchView('ordersView');window.scrollTo({top:0,behavior:'smooth'})}
+function renderOrders(){const q=$('orderSearch').value.toLowerCase();let arr=[...state.orders];if(sortAZ)arr.sort((a,b)=>a.person.localeCompare(b.person));arr=arr.filter(o=>(o.person+' '+o.items.map(i=>i.name+' '+i.restaurant).join(' ')).toLowerCase().includes(q));$('orderRows').innerHTML=arr.length?arr.map(o=>{const t=total(o),b=o.paid-t;return `<tr><td><strong>${esc(o.person)}</strong><div class="tag">${o.items.map(i=>`${i.qty}× ${esc(i.name)} <span class="muted">(${esc(i.restaurant)})</span>`).join('<br>')}</div></td><td class="num">${money(t)}</td><td class="num">${money(o.paid)}</td><td class="num balance ${b<0?'neg':'pos'}">${money(b)}</td><td><div class="inline-actions"><button class="btn small" data-edit="${o.id}">Edit</button><button class="btn small danger" data-del="${o.id}">×</button></div></td></tr>`}).join(''):'<tr><td colspan="5" class="empty">No matching orders yet.</td></tr>';$('orderRows').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editOrder(Number(b.dataset.edit)));$('orderRows').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('Delete this order?')){state.orders=state.orders.filter(o=>o.id!==Number(b.dataset.del));save();renderAll()}});$('orderCount').textContent=state.orders.length+' orders'}
+$('orderSearch').oninput=renderOrders;$('sortOrders').onclick=()=>{sortAZ=!sortAZ;$('sortOrders').textContent=sortAZ?'Sort by added':'Sort A–Z';renderOrders()};
+function addMenuItem(){const rn=$('newRest').value.trim(),name=$('newItem').value.trim(),cat=$('newCategory').value.trim(),price=Number($('newPrice').value);if(!rn||!name||$('newPrice').value===''||!Number.isFinite(price)||price<0)return toast('Fill restaurant, item and valid price');let m=state.menus.find(x=>x.name.toLowerCase()===rn.toLowerCase());if(!m){m={name:rn,items:[]};state.menus.push(m)}m.items.push({name,category:cat,price});$('newItem').value='';$('newPrice').value='';$('newCategory').value='';$('newRest').value=m.name;save();renderAll();toast('Menu item saved')}
+$('addMenuItem').onclick=addMenuItem;
+function parseBulk(){const raw=$('bulkMenu').value.trim();if(!raw)return toast('Paste a menu first');let current=null,cat='',added=0;raw.split(/\r?\n/).forEach(line=>{line=line.trim();if(!line){cat='';return}if(line.startsWith('#')){cat=line.replace(/^#+\s*/,'');return}if(line.includes('|')){const p=line.lastIndexOf('|'),name=line.slice(0,p).trim(),price=parseFloat(line.slice(p+1).replace(/[^\d.,-]/g,'').replace(',','.'));if(current&&name&&Number.isFinite(price)&&price>=0){current.items.push({name,category:cat,price});added++}}else{current=state.menus.find(m=>m.name.toLowerCase()===line.toLowerCase());if(!current){current={name:line,items:[]};state.menus.push(current)}cat=''}});save();renderAll();toast(added+' menu items imported')}
+$('parseMenu').onclick=parseBulk;$('clearBulk').onclick=()=>$('bulkMenu').value='';
+function renderMenus(){const q=$('menuSearch').value.toLowerCase();const list=state.menus.filter(m=>(m.name+' '+m.items.map(i=>i.name+' '+i.category).join(' ')).toLowerCase().includes(q));$('menuCount').textContent=state.menus.length+' restaurants';$('menuList').innerHTML=list.length?list.map(m=>{const idx=state.menus.indexOf(m);return `<div class="menu-block"><div class="menu-block-head"><div><strong>${esc(m.name)}</strong><div class="tag">${m.items.length} items</div></div><div class="inline-actions"><button class="btn small" data-rename="${idx}">Rename</button><button class="btn small danger" data-rest-del="${idx}">Delete</button></div></div><div class="menu-block-body">${m.items.length?m.items.map((it,i)=>`<div class="menu-item"><div><div class="name">${esc(it.name)}</div><div class="sub">${esc(it.category||'Uncategorized')}</div></div><div class="inline-actions"><span class="price">${money(it.price)}</span><button class="btn small" data-item-edit="${idx}:${i}">Edit</button><button class="btn small danger" data-item-del="${idx}:${i}">×</button></div></div>`).join(''):'<div class="muted">No items yet.</div>'}</div></div>`}).join(''):'<div class="empty">No menus found. Add a restaurant and items to get started.</div>';
+$('menuList').querySelectorAll('[data-rename]').forEach(b=>b.onclick=()=>{const i=+b.dataset.rename,n=prompt('Restaurant name',state.menus[i].name);if(n&&n.trim()){state.menus[i].name=n.trim();save();renderAll()}});
+$('menuList').querySelectorAll('[data-rest-del]').forEach(b=>b.onclick=()=>{const i=+b.dataset.restDel;if(confirm('Delete this restaurant and its menu? Existing orders will keep their saved item details.')){state.menus.splice(i,1);save();renderAll()}});
+$('menuList').querySelectorAll('[data-item-del]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.itemDel.split(':').map(Number);state.menus[i].items.splice(j,1);save();renderAll()});
+$('menuList').querySelectorAll('[data-item-edit]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.itemEdit.split(':').map(Number),it=state.menus[i].items[j],n=prompt('Item name',it.name);if(n===null)return;const p=prompt('Price',it.price);if(p===null)return;const v=Number(p);if(n.trim()&&Number.isFinite(v)&&v>=0){it.name=n.trim();it.price=v;save();renderAll()}});
+}
+$('menuSearch').oninput=renderMenus;
+function aggregates(){const people={};state.orders.forEach(o=>{const k=o.person.trim().toLowerCase();if(!people[k])people[k]={name:o.person,subtotal:0,paid:0};people[k].subtotal+=total(o);people[k].paid+=o.paid});return Object.values(people)}
+function kitchen(){const g={};state.orders.forEach(o=>o.items.forEach(i=>{const r=g[i.restaurant]??(g[i.restaurant]={});const k=i.name+'|'+i.price;r[k]??={name:i.name,price:i.price,qty:0,people:[]};r[k].qty+=i.qty;r[k].people.push(o.person)}));return g}
+function renderReceipt(){const delivery=Math.max(0,Number($('deliveryFee').value)||0),split=$('deliveryMode').value==='split',people=aggregates(),sub=state.orders.reduce((s,o)=>s+total(o),0),paid=state.orders.reduce((s,o)=>s+o.paid,0),all=people.length?people.length:1;
+$('receiptSubtotal').textContent=money(sub);$('receiptDeliveryStat').textContent=money(delivery);$('receiptCollected').textContent=money(paid);$('receiptBalance').textContent=money(paid-sub-(split?delivery:0));$('printTitle').textContent=$('receiptTitle').value||'Delivery Collection Receipt';
+$('receiptRows').innerHTML=state.orders.length?state.orders.map(o=>{const t=total(o),b=o.paid-t-(split?delivery/all:0);return `<tr><td>${esc(o.person)}</td><td>${o.items.map(i=>`${i.qty}× ${esc(i.name)} (${esc(i.restaurant)})`).join('<br>')}</td><td class="num">${money(t)}</td><td class="num">${money(o.paid)}</td><td class="num">${money(b)}</td></tr>`}).join(''):'<tr><td colspan="5" class="empty">No orders to show.</td></tr>';
+$('receiptFoot').innerHTML=`<tr><td colspan="2"><strong>Items subtotal</strong></td><td class="num">${money(sub)}</td><td class="num">${money(paid)}</td><td></td></tr><tr><td colspan="2"><strong>Delivery fee ${split?'(split)':'(not split)'}</strong></td><td class="num">${money(delivery)}</td><td></td><td class="num">${money(split? -delivery:0)}</td></tr>`;
+$('personBalances').innerHTML=people.length?people.map(p=>{const b=p.paid-p.subtotal-(split?delivery/all:0);return `<div class="menu-item"><strong>${esc(p.name)}</strong><span class="balance ${b<0?'neg':'pos'}">${b<0?'Owes ':'Credit '}${money(Math.abs(b))} ${esc(state.currency)}</span></div>`}).join(''):'<div class="muted">No people yet.</div>';
+const g=kitchen();$('kitchenSummary').innerHTML=Object.keys(g).length?Object.entries(g).map(([r,items])=>`<div class="summary-rest">${esc(r)}</div><table><tbody>${Object.values(items).map(i=>`<tr><td>${i.qty}×</td><td>${esc(i.name)}</td><td class="num">${money(i.price*i.qty)}</td><td class="tag">${esc([...new Set(i.people)].join(', '))}</td></tr>`).join('')}</tbody></table>`).join(''):'<div class="muted">No items ordered yet.</div>';
+}
+$('deliveryFee').oninput=()=>{state.delivery=Number($('deliveryFee').value)||0;save();renderReceipt()};$('deliveryMode').onchange=()=>{state.deliveryMode=$('deliveryMode').value;save();renderReceipt()};$('receiptTitle').oninput=()=>{state.title=$('receiptTitle').value;save();$('printTitle').textContent=state.title};$('currency').oninput=()=>{state.currency=$('currency').value;save()};
+function receiptText(){const delivery=Number($('deliveryFee').value)||0,split=$('deliveryMode').value==='split',p=aggregates(),d=split&&p.length?delivery/p.length:0,lines=[$('receiptTitle').value,''];state.orders.forEach(o=>lines.push(`${o.person}: ${o.items.map(i=>`${i.qty}x ${i.name}`).join(', ')} | Total ${money(total(o))} | Paid ${money(o.paid)} | Balance ${money(o.paid-total(o)-d)}`));lines.push('',`Items: ${money(state.orders.reduce((s,o)=>s+total(o),0))}`,`Delivery: ${money(delivery)}`,`Collected: ${money(state.orders.reduce((s,o)=>s+o.paid,0))}`);return lines.join('\n')}
+function kitchenText(){const g=kitchen(),a=[];Object.entries(g).forEach(([r,items])=>{a.push(r);Object.values(items).forEach(i=>a.push(`${i.qty} x ${i.name} — ${money(i.price*i.qty)} [${[...new Set(i.people)].join(', ')}]`));a.push('')});return a.join('\n')}
+async function copy(s){try{await navigator.clipboard.writeText(s);toast('Copied to clipboard')}catch(e){const t=document.createElement('textarea');t.value=s;document.body.append(t);t.select();document.execCommand('copy');t.remove();toast('Copied')}}
+$('copyReceipt').onclick=()=>copy(receiptText());$('copySummary').onclick=()=>copy(kitchenText());$('printReceipt').onclick=()=>{switchView('receiptView');window.print()};
+$('clearOrders').onclick=()=>{if(confirm('Permanently clear all orders on this device?')){state.orders=[];resetForm();save();renderAll();renderReceipt();toast('Orders cleared')}};
+function renderStats(){const sub=state.orders.reduce((s,o)=>s+total(o),0),paid=state.orders.reduce((s,o)=>s+o.paid,0);$('statOrders').textContent=state.orders.length;$('statPeople').textContent=aggregates().length;$('statTotal').textContent=money(sub);$('statPaid').textContent=money(paid)}
+function renderAll(){renderRestaurantOptions();renderMenus();renderOrders();renderStats();renderDraft();renderReceipt()}
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='delivery-desk-backup.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exported')};
+$('importBtn').onclick=()=>$('backupFile').click();$('backupFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!Array.isArray(x.menus)||!Array.isArray(x.orders))throw Error();if(confirm('Replace current menus and orders with this backup?')){state={...state,...x};save();$('deliveryFee').value=state.delivery||0;$('deliveryMode').value=state.deliveryMode||'split';$('receiptTitle').value=state.title||'Delivery Collection Receipt';$('currency').value=state.currency||'EGP';renderAll();toast('Backup imported')}}catch(err){toast('Invalid backup file')}e.target.value=''};
+$('themeBtn').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=state.theme;save()};
+function init(){load();$('deliveryFee').value=state.delivery||0;$('deliveryMode').value=state.deliveryMode||'split';$('receiptTitle').value=state.title||'Delivery Collection Receipt';$('currency').value=state.currency||'EGP';document.documentElement.dataset.theme=state.theme||'light';renderAll()}
+init();
+</script>
+</body>
+</html>
